@@ -1,0 +1,38 @@
+{
+  "agent_name": "News Sentiment Agent",
+  "agent_id": "699f2fe7daac44c8cf791341",
+  "description": "Searches latest overnight and early-morning news for each ticker, performs sentiment classification (bullish/bearish/neutral), and flags key events like earnings, FDA decisions, or macro impacts.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "tickers": [
+      {
+        "symbol": "string",
+        "sentiment": "string",
+        "confidence_score": "string",
+        "key_headlines": "string",
+        "critical_events": "string",
+        "news_summary": "string",
+        "sources": "string"
+      }
+    ],
+    "sector_trends": "string",
+    "breaking_news": "string"
+  },
+  "example_response": {
+    "tickers": [
+      {
+        "symbol": "sample string",
+        "sentiment": "sample string",
+        "confidence_score": "sample string",
+        "key_headlines": "sample string",
+        "critical_events": "sample string",
+        "news_summary": "sample string",
+        "sources": "sample string"
+      }
+    ],
+    "sector_trends": "sample string",
+    "breaking_news": "sample string"
+  }
+}

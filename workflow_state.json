@@ -1,0 +1,65 @@
+{
+  "workflow_name": "Pre-Market Intelligence Briefing Agent",
+  "created_at": "2026-02-25T17:23:31Z",
+  "agents": {
+    "market_data_agent": {
+      "agent_id": "699f2fe7daac44c8cf79133f",
+      "name": "Market Data Agent",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "type": "sub-agent",
+      "description": "Fetches overnight price changes, pre-market futures, volume anomalies, and key technical signals for each portfolio ticker."
+    },
+    "news_sentiment_agent": {
+      "agent_id": "699f2fe7daac44c8cf791341",
+      "name": "News Sentiment Agent",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "type": "sub-agent",
+      "description": "Searches latest overnight and early-morning news for each ticker, performs sentiment classification, and flags key events."
+    },
+    "analyst_ratings_agent": {
+      "agent_id": "699f2fe7b803405c3b940795",
+      "name": "Analyst Ratings Agent",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "type": "sub-agent",
+      "description": "Retrieves recent analyst upgrades, downgrades, price target changes, and consensus estimates for each portfolio ticker."
+    },
+    "email_delivery_agent": {
+      "agent_id": "699f2ff92dab7a71fbe17ce5",
+      "name": "Email Delivery Agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "type": "sub-agent",
+      "tools": ["GMAIL_SEND_EMAIL"],
+      "description": "Formats the aggregated briefing into a clean, structured HTML email digest and sends it via Gmail."
+    },
+    "manager_agent": {
+      "agent_id": "699f300df9710d9b70fb8398",
+      "name": "Pre-Market Briefing Manager",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "type": "manager",
+      "managed_agents": [
+        "699f2fe7daac44c8cf79133f",
+        "699f2fe7daac44c8cf791341",
+        "699f2fe7b803405c3b940795",
+        "699f2ff92dab7a71fbe17ce5"
+      ],
+      "description": "Coordinates all sub-agents each morning, distributes ticker list, aggregates outputs, and routes the final report for email delivery."
+    }
+  },
+  "schedules": {
+    "daily_premarket_briefing": {
+      "schedule_id": "699f3013399dfadeac399142",
+      "agent_id": "699f300df9710d9b70fb8398",
+      "cron_expression": "0 12 * * 1-5",
+      "timezone": "America/New_York",
+      "message": "Run the pre-market intelligence briefing for portfolio tickers: AAPL, TSLA, NVDA, MSFT. Send the briefing email to the configured recipient email address.",
+      "is_active": false,
+      "max_retries": 2,
+      "retry_delay": 300
+    }
+  }
+}

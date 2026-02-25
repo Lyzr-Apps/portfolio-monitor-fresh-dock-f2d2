@@ -1,0 +1,60 @@
+{
+  "workflow_name": "Pre-Market Intelligence Briefing Agent",
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Scheduled Trigger (Daily 7AM ET)",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "manager_agent",
+      "type": "Agent",
+      "label": "Pre-Market Briefing Manager",
+      "nodeCategory": "agent",
+      "agent_id": "699f300df9710d9b70fb8398"
+    },
+    {
+      "id": "market_data_agent",
+      "type": "Agent",
+      "label": "Market Data Agent",
+      "nodeCategory": "agent",
+      "agent_id": "699f2fe7daac44c8cf79133f"
+    },
+    {
+      "id": "news_sentiment_agent",
+      "type": "Agent",
+      "label": "News Sentiment Agent",
+      "nodeCategory": "agent",
+      "agent_id": "699f2fe7daac44c8cf791341"
+    },
+    {
+      "id": "analyst_ratings_agent",
+      "type": "Agent",
+      "label": "Analyst Ratings Agent",
+      "nodeCategory": "agent",
+      "agent_id": "699f2fe7b803405c3b940795"
+    },
+    {
+      "id": "email_delivery_agent",
+      "type": "Agent",
+      "label": "Email Delivery Agent",
+      "nodeCategory": "agent",
+      "agent_id": "699f2ff92dab7a71fbe17ce5"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Email Delivered",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    { "source": "input_node", "target": "manager_agent" },
+    { "source": "manager_agent", "target": "market_data_agent" },
+    { "source": "manager_agent", "target": "news_sentiment_agent" },
+    { "source": "manager_agent", "target": "analyst_ratings_agent" },
+    { "source": "manager_agent", "target": "email_delivery_agent" },
+    { "source": "email_delivery_agent", "target": "output_node" }
+  ]
+}

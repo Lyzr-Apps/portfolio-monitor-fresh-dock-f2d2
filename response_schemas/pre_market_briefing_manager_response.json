@@ -1,0 +1,30 @@
+{
+  "agent_name": "Pre-Market Briefing Manager",
+  "agent_id": "699f300df9710d9b70fb8398",
+  "description": "Coordinates all sub-agents each morning, distributes ticker list, aggregates their outputs into a single structured pre-market briefing, and routes the final report for email delivery.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "briefing_status": "string",
+    "tickers_analyzed": "string",
+    "market_overview": "string",
+    "risk_alerts": "string",
+    "action_items": "string",
+    "email_status": "string",
+    "email_recipient": "string",
+    "briefing_timestamp": "string",
+    "per_ticker_summary": "string"
+  },
+  "example_response": {
+    "briefing_status": "sample string",
+    "tickers_analyzed": "sample string",
+    "market_overview": "sample string",
+    "risk_alerts": "sample string",
+    "action_items": "sample string",
+    "email_status": "sample string",
+    "email_recipient": "sample string",
+    "briefing_timestamp": "sample string",
+    "per_ticker_summary": "sample string"
+  }
+}

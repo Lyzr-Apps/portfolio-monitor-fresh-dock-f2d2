@@ -1,0 +1,50 @@
+{
+  "agent_name": "Market Data Agent",
+  "agent_id": "699f2fe7daac44c8cf79133f",
+  "description": "Fetches overnight price changes, pre-market futures, volume anomalies, and key technical signals (RSI, moving averages, support/resistance) for each portfolio ticker using web search.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "tickers": [
+      {
+        "symbol": "string",
+        "current_price": "string",
+        "previous_close": "string",
+        "overnight_change_pct": "string",
+        "premarket_price": "string",
+        "volume_status": "string",
+        "rsi_14": "string",
+        "ma_50": "string",
+        "ma_200": "string",
+        "support_level": "string",
+        "resistance_level": "string",
+        "gap_alert": "string",
+        "technical_outlook": "string",
+        "sources": "string"
+      }
+    ],
+    "market_summary": "string"
+  },
+  "example_response": {
+    "tickers": [
+      {
+        "symbol": "sample string",
+        "current_price": "sample string",
+        "previous_close": "sample string",
+        "overnight_change_pct": "sample string",
+        "premarket_price": "sample string",
+        "volume_status": "sample string",
+        "rsi_14": "sample string",
+        "ma_50": "sample string",
+        "ma_200": "sample string",
+        "support_level": "sample string",
+        "resistance_level": "sample string",
+        "gap_alert": "sample string",
+        "technical_outlook": "sample string",
+        "sources": "sample string"
+      }
+    ],
+    "market_summary": "sample string"
+  }
+}

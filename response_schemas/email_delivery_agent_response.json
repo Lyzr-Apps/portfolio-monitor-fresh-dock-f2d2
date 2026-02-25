@@ -1,0 +1,24 @@
+{
+  "agent_name": "Email Delivery Agent",
+  "agent_id": "699f2ff92dab7a71fbe17ce5",
+  "description": "Formats the aggregated briefing into a clean, structured HTML email digest and sends it to the user's configured email address via Gmail.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "status": "string",
+    "recipient": "string",
+    "subject": "string",
+    "delivery_time": "string",
+    "sections_included": "string",
+    "ticker_count": "string"
+  },
+  "example_response": {
+    "status": "sample string",
+    "recipient": "sample string",
+    "subject": "sample string",
+    "delivery_time": "sample string",
+    "sections_included": "sample string",
+    "ticker_count": "sample string"
+  }
+}

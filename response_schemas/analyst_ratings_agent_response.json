@@ -1,0 +1,36 @@
+{
+  "agent_name": "Analyst Ratings Agent",
+  "agent_id": "699f2fe7b803405c3b940795",
+  "description": "Retrieves recent analyst upgrades, downgrades, price target changes, and consensus estimates for each portfolio ticker.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "tickers": [
+      {
+        "symbol": "string",
+        "consensus_rating": "string",
+        "consensus_price_target": "string",
+        "analyst_count": "string",
+        "recent_changes": "string",
+        "notable_calls": "string",
+        "sources": "string"
+      }
+    ],
+    "summary": "string"
+  },
+  "example_response": {
+    "tickers": [
+      {
+        "symbol": "sample string",
+        "consensus_rating": "sample string",
+        "consensus_price_target": "sample string",
+        "analyst_count": "sample string",
+        "recent_changes": "sample string",
+        "notable_calls": "sample string",
+        "sources": "sample string"
+      }
+    ],
+    "summary": "sample string"
+  }
+}
